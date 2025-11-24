@@ -27,7 +27,12 @@ gemfile(true) do
   gem "yabeda-rails", require: false
   gem "yabeda-puma-plugin"
   gem "yabeda-prometheus-mmap"
-  gem "prometheus-client-mmap"
+
+  if ENV["FIXED"]
+    gem "prometheus-client-mmap", git: "https://gitlab.com/jeremy11/prometheus-client-mmap.git", branch: "fix-histogram-read-consistency"
+  else
+    gem "prometheus-client-mmap"
+  end
 end
 
 require "action_controller/railtie"
