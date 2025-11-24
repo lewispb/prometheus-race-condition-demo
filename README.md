@@ -2,16 +2,9 @@
 
 This demo reproduces a race condition in prometheus-client-mmap histograms under concurrent load in multi-process environments (Puma workers).
 
-## The Problem
+## The Problem (?)
 
-When multiple Puma workers concurrently update histogram buckets in prometheus-client-mmap, a race condition can occur:
-
-1. Worker A reads bucket value (e.g., 100)
-2. Worker B reads bucket value (100)
-3. Worker B increments and writes (101)
-4. Worker A increments and writes (101) - overwrites B's update!
-
-This causes bucket values to become non-monotonic, violating the cumulative histogram property where each bucket should have a value >= the previous bucket.
+Non-cumulative histograms.
 
 ## Example Output
 
